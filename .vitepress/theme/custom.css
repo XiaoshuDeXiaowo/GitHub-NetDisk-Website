@@ -1,0 +1,29 @@
+:root {
+  --vp-c-brand-1: #0067c0;
+  --vp-c-brand-2: #005a9e;
+  --vp-c-brand-3: #004578;
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0067c0 25%, #42b8f5);
+}
+
+.VPHero.has-image .image-container {
+  width: min(100%, 880px);
+}
+
+.VPImage.image-src {
+  max-width: 880px;
+  max-height: 700px;
+}
+
+.download-redirect-page .VPContent,
+.download-redirect-page .VPPage,
+.download-redirect-page .VPDoc,
+.download-redirect-page .VPDoc .container,
+.download-redirect-page .VPDoc .content,
+.download-redirect-page .VPDoc .content-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+.download-redirect-page .VPFooter { display: none; }
