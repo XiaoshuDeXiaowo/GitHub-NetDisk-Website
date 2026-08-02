@@ -28,8 +28,8 @@ The latest builds and release notes are published on GitHub Releases.
 
 If your platform has no packaged build, use the source installation below.
 
-> [!WARNING] macOS unsigned builds
-> macOS packages are not code-signed yet. If macOS says the developer cannot be verified or the app is damaged, first make sure the package was downloaded from the project's GitHub Releases page, then try these steps:
+> [!WARNING] Warning
+> The macOS installer package has not been code-signed yet. If the system says the developer cannot be verified, or indicates that the app is “damaged and cannot be opened”, please first confirm that the installer package comes from a trusted source, then try right‑clicking the App → hold down the Option key and select “Open” (this is only required the first time you open it). If that still doesn’t work, try the following steps:
 >
 > 1. Open **Terminal** and run:
 >
