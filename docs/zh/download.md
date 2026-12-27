@@ -8,10 +8,9 @@ outline: deep
 
 最新安装包与版本说明统一发布在 GitHub Releases。
 
-[下载最新版本](https://github.com/XiaoshuDeXiaowo/GitHub-NetDisk/releases){ .VPButton .brand }
+<p><a class="VPButton medium alt download-release-link no-icon" href="https://github.com/XiaoshuDeXiaowo/GitHub-NetDisk/releases" target="_blank" rel="noreferrer">查看全部版本</a></p>
 
-> [!TIP] 提示
-> 展开发布页面的 **Assets**，选择适合当前操作系统的软件包。不同版本提供的软件包可能不同。
+<LatestReleaseCard locale="zh" />
 
 ## 选择安装方式 {#choose-an-installation-method}
 
@@ -28,8 +27,8 @@ outline: deep
 
 如果当前平台没有安装包，可以从源代码运行。
 
-> [!WARNING] 警告
-> macOS 安装包暂未进行代码签名。如果系统提示无法验证开发者，或提示应用“已损坏，无法打开”，请先确认安装包的来源可信，然后尝试右键点击 App → 按住 Option 键选择“打开”（仅需在第一次打开时进行此操作）。如果还是无效，再尝试以下操作：
+> [!WARNING] macOS 未签名提示
+> macOS 安装包暂未进行代码签名。如果系统提示无法验证开发者，或提示应用“已损坏，无法打开”，请先确认安装包来自项目的 GitHub Releases 页面，然后尝试以下步骤：
 >
 > 1. 打开“终端”，执行：
 >

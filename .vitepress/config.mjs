@@ -50,7 +50,7 @@ const zhHkSearchTranslations = {
 export default defineConfig({
   srcDir: 'docs',
   title: 'GitHub NetDisk',
-  description: 'A Fluent desktop cloud-drive client backed by GitHub Releases.',
+  description: 'A simple desktop file drive that stores files with GitHub—no Git commands required.',
   cleanUrls: true,
   lastUpdated: true,
   themeConfig: {
@@ -76,13 +76,12 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'GitHub NetDisk',
-      description: 'A Fluent desktop cloud-drive client backed by GitHub Releases.',
+      description: 'A simple desktop file drive that stores files with GitHub—no Git commands required.',
       head: [['meta', { property: 'og:site_name', content: 'GitHub NetDisk' }]],
       themeConfig: {
         ...commonTheme,
         nav: [
           { text: 'Home', link: '/' },
-          { text: 'Overview', link: '/overview' },
           { text: 'Download & Install', link: '/download' },
           { text: 'Quick start', link: '/quick-start' },
           { text: 'Feedback & Support', link: '/support' },
@@ -91,7 +90,6 @@ export default defineConfig({
           {
             text: 'Getting started',
             items: [
-              { text: 'Overview', link: '/overview' },
               { text: 'Download & Install', link: '/download' },
               { text: 'Quick start', link: '/quick-start' },
             ],
@@ -136,13 +134,12 @@ export default defineConfig({
       lang: 'zh-CN',
       link: '/zh/',
       title: 'GitHub 网盘',
-      description: '一款以 GitHub Release 为存储后端、采用 Fluent Design 的桌面网盘客户端。',
+      description: '一款无需学习 Git 命令、用 GitHub 存储和管理文件的桌面网盘。',
       head: [['meta', { property: 'og:site_name', content: 'GitHub 网盘' }]],
       themeConfig: {
         ...commonTheme,
         nav: [
           { text: '主页', link: '/zh/' },
-          { text: '概览', link: '/zh/overview' },
           { text: '下载与安装', link: '/zh/download' },
           { text: '快速上手', link: '/zh/quick-start' },
           { text: '反馈与支持', link: '/zh/support' },
@@ -151,7 +148,6 @@ export default defineConfig({
           {
             text: '开始使用',
             items: [
-              { text: '概览', link: '/zh/overview' },
               { text: '下载与安装', link: '/zh/download' },
               { text: '快速上手', link: '/zh/quick-start' },
             ],
@@ -197,13 +193,12 @@ export default defineConfig({
       lang: 'zh-HK',
       link: '/zh-hk/',
       title: 'GitHub 網盤',
-      description: '一款以 GitHub Release 為儲存後端、採用 Fluent Design 的桌面網盤客戶端。',
+      description: '一款毋須學習 Git 指令、用 GitHub 儲存和管理檔案的桌面網盤。',
       head: [['meta', { property: 'og:site_name', content: 'GitHub 網盤' }]],
       themeConfig: {
         ...commonTheme,
         nav: [
           { text: '主頁', link: '/zh-hk/' },
-          { text: '概覽', link: '/zh-hk/overview' },
           { text: '下載與安裝', link: '/zh-hk/download' },
           { text: '快速上手', link: '/zh-hk/quick-start' },
           { text: '意見回饋與支援', link: '/zh-hk/support' },
@@ -212,7 +207,6 @@ export default defineConfig({
           {
             text: '開始使用',
             items: [
-              { text: '概覽', link: '/zh-hk/overview' },
               { text: '下載與安裝', link: '/zh-hk/download' },
               { text: '快速上手', link: '/zh-hk/quick-start' },
             ],

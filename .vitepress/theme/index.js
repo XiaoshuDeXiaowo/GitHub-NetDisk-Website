@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
 import DownloadRedirect from './components/DownloadRedirect.vue'
+import LatestReleaseCard from './components/LatestReleaseCard.vue'
 import './custom.css'
 
 function normalizePath(pathname) {
@@ -49,6 +50,7 @@ export default {
   extends: DefaultTheme,
   enhanceApp({ app, router, siteData }) {
     app.component('DownloadRedirect', DownloadRedirect)
+    app.component('LatestReleaseCard', LatestReleaseCard)
 
     const previousBeforeRouteChange = router.onBeforeRouteChange
     router.onBeforeRouteChange = async (to) => {

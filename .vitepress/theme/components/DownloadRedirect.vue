@@ -1,90 +1,12 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import { findFastestMirror, mirrorDownloadUrl, probeImage } from '../downloadMirrors'
 
 const props = defineProps({
   locale: { type: String, default: 'en' },
 })
 
 const MAX_BROWSER_DOWNLOAD_SIZE = 1900 * 1024 * 1024
-const MIRROR_PROBE_TARGET = 'https://github.com/vitejs/vite/raw/main/docs/public/logo.svg'
-// Snapshot of hubporg/ghproxy-next components/nodes.ts (2026-07-21).
-const GITHUB_MIRRORS = [
-  'gh.dpik.top',
-  'github.tbap.top',
-  'ghfile.geekertao.top',
-  'ghproxy.net',
-  'gh-proxy.com',
-  'gh-proxy.net',
-  'cdn.gh-proxy.com',
-  'github.dpik.top',
-  'j.1lin.dpdns.org',
-  'github.starrlzy.cn',
-  'github-proxy.memory-echoes.cn',
-  'git.yylx.win',
-  'ghm.078465.xyz',
-  'gh.927223.xyz',
-  'ghf.无名氏.top',
-  'gh.felicity.ac.cn',
-  'gh.bugdey.us.kg',
-  'cdn.akaere.online',
-  'jiashu.1win.eu.org',
-  'tvv.tw',
-  'j.1win.ggff.net',
-  'gitproxy.127731.xyz',
-  'gh.inkchills.cn',
-  'gh.catmak.name',
-  'gh.b52m.cn',
-  'down.mxw.xx.kg',
-  'down.mxw.qzz.io',
-  'github.mxw.qzz.io',
-  'gh.acmsz.top',
-  'gh.jjj.gv.uy',
-  'slink.ltd',
-  'github.tmby.shop',
-  'ghpr.cc',
-  'gh.tryxd.cn',
-  'gitproxy.click',
-  'github.chenc.dev',
-  'gh.ddlc.top',
-  'gitproxy.mrhjx.cn',
-  'gh.sixyin.com',
-  'gh.monlor.com',
-  'ghpxy.hwinzniej.top',
-  'git.669966.xyz',
-  'ghfast.top',
-  'gh.jasonzeng.dev',
-  'github.geekery.cn',
-  'gp.zkitefly.eu.org',
-  'fastgit.cc',
-  'ghproxy.1888866.xyz',
-  'ghp.arslantu.xyz',
-  'github.ednovas.xyz',
-  'ghproxy.imciel.com',
-  'ghproxy.cxkpro.top',
-  'github.xxlab.tech',
-  'gh.idayer.com',
-  'free.cn.eu.org',
-  'gh.chjina.com',
-  'ghp.keleyaa.com',
-  'proxy.yaoyaoling.net',
-  'ghproxy.monkeyray.net',
-  'gh.noki.icu',
-  'g.blfrp.cn',
-  'githubdog.com',
-  'gh.meali.top',
-  '777.z321.cc.cd',
-  'gg.z321.cc.cd',
-  'g.z321.cc.cd',
-  'js.jiangss.shop',
-  'gap.andyjin.website',
-  'gh.my-website.ccwu.cc',
-  'github.ikgy.top',
-  'gh.07150721.xyz',
-  'cfgh.ikgy.top',
-  'xsadwsd.kdns.fr',
-  'gh.ruan.dpdns.org',
-]
-
 const messages = {
   en: {
     eyebrow: 'GitHub NetDisk',
@@ -213,7 +135,7 @@ const directDownloadLink = computed(() => {
 const browserLink = computed(() => {
   if (!directDownloadLink.value) return ''
   return connection.value === 'proxy'
-    ? `https://${selectedMirror.value}/${directDownloadLink.value}`
+    ? mirrorDownloadUrl(selectedMirror.value, directDownloadLink.value)
     : directDownloadLink.value
 })
 
@@ -251,46 +173,6 @@ function parseParameters() {
 
   invalid.value = errors
   state.value = errors.length ? 'error' : 'ready'
-}
-
-function probeImage(url, timeout = 4000) {
-  return new Promise((resolve, reject) => {
-    const image = new Image()
-    const started = performance.now()
-    const timer = window.setTimeout(() => {
-      image.src = ''
-      reject(new Error('timeout'))
-    }, timeout)
-    image.onload = () => {
-      window.clearTimeout(timer)
-      resolve(performance.now() - started)
-    }
-    image.onerror = () => {
-      window.clearTimeout(timer)
-      reject(new Error('unreachable'))
-    }
-    image.src = url
-  })
-}
-
-function findFastestMirror() {
-  const stamp = Date.now()
-  return new Promise((resolve) => {
-    let settled = false
-    let remaining = GITHUB_MIRRORS.length
-    for (const mirror of GITHUB_MIRRORS) {
-      const probeUrl = `https://${mirror}/${MIRROR_PROBE_TARGET}?mirror-check=${stamp}`
-      probeImage(probeUrl, 5000).then(() => {
-        if (!settled) {
-          settled = true
-          resolve(mirror)
-        }
-      }).catch(() => {
-        remaining -= 1
-        if (!settled && remaining === 0) resolve('')
-      })
-    }
-  })
 }
 
 let connectionCheckId = 0

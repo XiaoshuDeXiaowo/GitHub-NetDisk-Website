@@ -8,10 +8,9 @@ outline: deep
 
 最新安裝套件與版本說明統一發布在 GitHub Releases。
 
-[下載最新版本](https://github.com/XiaoshuDeXiaowo/GitHub-NetDisk/releases){ .VPButton .brand }
+<p><a class="VPButton medium alt download-release-link no-icon" href="https://github.com/XiaoshuDeXiaowo/GitHub-NetDisk/releases" target="_blank" rel="noreferrer">查看全部版本</a></p>
 
-> [!TIP] 提示
-> 展開發布頁面的 **Assets**，選擇適合目前作業系統的套件。不同版本提供的套件可能不同。
+<LatestReleaseCard locale="zh-hk" />
 
 ## 選擇安裝方式 {#choose-an-installation-method}
 
@@ -28,8 +27,8 @@ outline: deep
 
 如果目前平台沒有安裝套件，可以從原始碼執行。
 
-> [!WARNING] 警告
-> macOS 安裝套件暫時未進行代碼簽名。如果系統提示無法驗證開發者，或提示應用「已損壞，無法打開」，請先確認安裝套件的來源可信，然後嘗試右鍵點擊 App → 按住 Option 鍵選擇「開啟」（僅需在第一次打開時進行此操作）。如果還是無效，再嘗試以下操作：
+> [!WARNING] macOS 未簽名提示
+> macOS 安裝套件暫未進行程式碼簽名。如果系統提示無法驗證開發者，或提示應用程式「已損壞，無法打開」，請先確認安裝套件來自專案的 GitHub Releases 頁面，然後嘗試以下步驟：
 >
 > 1. 開啟「終端機」，執行：
 >

@@ -6,12 +6,11 @@ outline: deep
 
 # Download & Install {#download-and-install}
 
-The latest builds and release notes are published on GitHub Releases.
+The latest installers and release notes are published on GitHub Releases.
 
-[Download the latest release](https://github.com/XiaoshuDeXiaowo/GitHub-NetDisk/releases){ .VPButton .brand }
+<p><a class="VPButton medium alt download-release-link no-icon" href="https://github.com/XiaoshuDeXiaowo/GitHub-NetDisk/releases" target="_blank" rel="noreferrer">View all releases</a></p>
 
-> [!TIP] Tip
-> Open the release's **Assets** section and choose the package for your operating system. Available packages may vary by version.
+<LatestReleaseCard locale="en" />
 
 ## Choose an installation method {#choose-an-installation-method}
 
@@ -28,8 +27,8 @@ The latest builds and release notes are published on GitHub Releases.
 
 If your platform has no packaged build, use the source installation below.
 
-> [!WARNING] Warning
-> The macOS installer package has not been code-signed yet. If the system says the developer cannot be verified, or indicates that the app is “damaged and cannot be opened”, please first confirm that the installer package comes from a trusted source, then try right‑clicking the App → hold down the Option key and select “Open” (this is only required the first time you open it). If that still doesn’t work, try the following steps:
+> [!WARNING] macOS unsigned builds
+> macOS packages are not code-signed yet. If macOS says the developer cannot be verified or the app is damaged, first make sure the package was downloaded from the project's GitHub Releases page, then try these steps:
 >
 > 1. Open **Terminal** and run:
 >
